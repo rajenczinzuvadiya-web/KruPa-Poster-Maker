@@ -1,1 +1,9 @@
-# KruPa-Poster-Maker
+# KruPa Poster Maker
+
+ગ્રુપ, મંડળ અને સંસ્થા માટે દાન અને પ્રસંગનું 9:16 ગુજરાતી પોસ્ટર બનાવતી એપ.
+
+**એપ ખોલો:** https://rajenczinzuvadiya-web.github.io/KruPa-Poster-Maker/
+
+- ફોનના Chrome માં ખોલી **Install app** દબાવો.
+- પહેલી વાર ગ્રુપનું નામ, UPI ID અને મુખ્ય ફોટો ભરો. આ વિગત ફક્ત તમારા ફોનમાં રહે છે.
+- એક વાર ખોલ્યા પછી ઇન્ટરનેટ વગર પણ ચાલે છે.
