@@ -82,7 +82,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 <div class="r">
 <section class="hero" id="hero"><img class="hm" id="heroM" alt="">
 <button type="button" id="mini" aria-label="પોસ્ટર મોટું જુઓ"><canvas id="mn" width="540" height="960"></canvas></button>
-<div class="hc"><img id="logo" alt="KruPa Poster Maker" width="940" height="482">
+<div class="hc"><div class="hl"><img id="logo" alt="KruPa Poster Maker" width="940" height="482"><button type="button" id="gear" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button></div>
 <button type="button" id="line" aria-haspopup="dialog" aria-label="લાઇન બદલો"><span id="lineT"></span></button>
 <div class="hb"><button type="button" id="lineB">Change Line</button><button type="button" id="txtB" aria-expanded="false" aria-controls="txtD"><i data-ic="pencil-simple"></i>Edit Text</button></div></div></section>
 <button type="button" id="live" aria-label="પોસ્ટર મોટું જુઓ" tabindex="-1"><canvas id="lv"></canvas></button>
@@ -126,13 +126,12 @@ summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;al
 summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:0 6px 5px;transition:transform .3s}details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
 summary small{display:block;font-weight:500;font-size:14px;color:var(--soft);overflow-wrap:anywhere;line-height:1.3}
 .note{color:var(--soft);font-size:15px;margin:8px 4px 0}
-#rec .pill i{width:12px;height:12px;border-radius:50%;flex:none}
 html{scroll-padding:150px 0 110px}
 .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 22% 45%,#8f1229,#5a0716 85%);border-bottom:4px solid var(--gold);padding:14px;display:grid;grid-template-columns:minmax(0,152px) minmax(0,1fr);gap:16px;justify-content:center}
 .hm{position:absolute;width:340px;right:-120px;top:-70px;opacity:.2;pointer-events:none}
 #mini{position:relative;padding:0;border-radius:8px;box-shadow:0 0 0 2px var(--gold),0 10px 26px #0008;aspect-ratio:9/16;align-self:center}#mini canvas{display:block;width:100%;height:100%;border-radius:8px}
 .hc{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;justify-items:stretch}
-#logo{width:min(100%,150px);height:auto;justify-self:center}
+#logo{width:min(calc(100% - 54px),140px);height:auto}
 #line{background:var(--card);border:1.5px solid var(--gold);border-radius:10px;padding:8px 10px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.45}
 #lineT{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;text-wrap:balance;max-width:100%}
 .hb{display:grid;gap:8px}.hb button{min-height:42px;border-radius:10px;border:1.5px solid var(--gold);color:#ffe9b8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}.hb button svg{width:18px;height:18px}.hb button[aria-expanded=true]{background:#ffe9a8;color:#4c0512}
@@ -151,31 +150,24 @@ html{scroll-padding:150px 0 110px}
 summary small.bad{color:#b3141f;font-weight:700}
 .need input,.need.file,.need textarea{border-color:#c3121f!important;outline:3px solid #c3121f!important;outline-offset:1px;animation:need .4s 2}@keyframes need{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(min-width:620px){.hero{grid-template-columns:170px minmax(0,340px)}}
-@media(min-width:820px){main>.r{min-width:0}.hero{grid-template-columns:minmax(0,420px)}#mini,#live{display:none}html{scroll-padding:20px 0 110px}#logo{width:190px}.stage{height:calc(100vh - 78px)}.stage canvas{max-height:calc(100vh - 106px)}}
+@media(min-width:820px){main>.r{min-width:0}.hero{grid-template-columns:minmax(0,420px)}#mini,#live{display:none}html{scroll-padding:20px 0 110px}#logo{width:190px}.stage{height:calc(100vh - 80px)}.stage canvas{max-height:calc(100vh - 108px)}}
 </style>
-<details class="card" id="payD"><summary><span>Payment<small id="payS"></small></span></summary>
-<p class="note">UPI ID લખો એટલે QR જાતે બનશે.</p>
-<label class="f"><input placeholder=" " id="upi" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false"><span>UPI ID (name@okicici)</span></label>
-<label class="f"><input placeholder=" " id="payee"><span>ખાતાનું નામ (એપ પ્રમાણે)</span></label>
-<label class="f"><input placeholder=" " id="phone" inputmode="tel"><span>સંપર્ક નંબર (જરૂર હોય તો)</span></label>
-<label class="f"><input placeholder=" " id="dh"><span>મથાળું</span></label>
-<label class="f"><input placeholder=" " id="qt"><span>QR નીચેનું વાક્ય (ટૂંકું)</span></label>
-<p class="note" id="qrNote" role="status"></p>
-<div class="row" style="margin-top:12px"><label class="file pill">QR from Photo<input type="file" accept="image/*" id="fQr"></label><button type="button" id="xQr" class="pill">Remove QR</button></div></details>
-<details class="card" id="grpD"><summary><span>મુખ્ય ફોટો અને ગ્રુપ<small id="grpS"></small></span></summary>
-<label class="f"><input placeholder=" " id="group"><span>ગ્રુપ કે સંસ્થાનું નામ</span></label>
-<div class="row" style="margin-top:12px"><label class="file pill">Change Photo<input type="file" accept="image/*" id="fTemple"></label><button type="button" id="xTemple" class="pill">Reset Photo</button></div>
-<label class="f"><input placeholder=" " id="g1"><span>ઉપરનું લખાણ, ડાબે</span></label>
-<label class="f"><input placeholder=" " id="g2"><span>ઉપરનું લખાણ, વચ્ચે</span></label>
-<label class="f"><input placeholder=" " id="g3"><span>ઉપરનું લખાણ, જમણે</span></label></details>
-<details class="card" id="recS" hidden><summary><span>છેલ્લાં પોસ્ટર<small>આ જ ફોનમાં છેલ્લાં 10 રહે છે</small></span></summary><div class="row" id="rec"></div></details>
 </div></div>
 </main>
 <style>
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:3;display:grid;justify-items:center;gap:8px;pointer-events:none}
-.dock{pointer-events:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr);gap:8px;width:100%;padding:10px max(14px,calc(50vw - 310px));background:#5a0716;border-top:4px solid var(--gold)}
-.dock button{min-height:54px;border-radius:10px;font-weight:700;font-size:18px;border:1.5px solid var(--gold);color:#ffe9b8}.dock #save{background:linear-gradient(#ffe9a8,#e0a63e);color:#4c0512}
 #st{pointer-events:auto;background:#2a0208f5;color:#fff;border-radius:10px;padding:9px 18px;font-size:15px;text-align:center;margin-inline:14px;border:1px solid var(--gold)}#st:empty{display:none}
+.dock{pointer-events:auto;width:100%;height:80px;display:grid;grid-template-columns:1fr 1fr 92px 1fr 1fr;align-items:end;padding:0 max(6px,calc(50vw - 300px)) 9px;background:linear-gradient(#74101f,#4c0512);border-top:3px solid var(--gold)}
+.dock button{display:grid;justify-items:center;align-content:end;gap:3px;min-height:60px;font-weight:700;font-size:14px;line-height:1.3;color:#f3d79a}.dock svg,#gear svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dock #save{position:relative;color:#ffe9a8;font-size:15px}.dock #save i{position:absolute;left:50%;bottom:24px;translate:-50% 0;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#4c0512;background:linear-gradient(#ffeeb5,#dd9d36);border:4px solid #5a0716;box-shadow:0 0 0 2.5px var(--gold),0 8px 18px #0007}.dock #save svg{width:34px;height:34px}
+.kb .dock{display:none}#st{margin-bottom:20px}.kb #st{margin-bottom:8px}
+.hl{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#gear{position:relative;flex:none;display:grid;justify-items:center;gap:1px;min-width:54px;min-height:52px;align-content:center;margin:-4px -6px 0 0;color:#ffe9b8;font-size:12.5px;line-height:1.3;font-weight:700}#gear.bad::after{content:"";position:absolute;right:10px;top:3px;width:11px;height:11px;border-radius:50%;background:#ff4b3e;border:2px solid #5a0716}
+#set{text-align:start;padding-top:0}#set::before{display:none}.setH{position:sticky;top:0;z-index:2;background:var(--solid);margin:0 -14px 10px;padding:10px 14px;border-bottom:1px solid #ecd9ab}.setH .shH{position:static;padding:0 0 4px}.setH h2{margin-bottom:0}.setH p{margin:0 6px 8px;font-size:14px;line-height:1.35;color:var(--soft)}
+#sv{display:block;margin:auto;border-radius:6px}#setM{margin:8px 0 0;text-align:center;color:#b3141f;font-weight:700}#setM:empty{display:none}#set .card+.card{margin-top:12px}#set input,#set summary{scroll-margin:190px 0 20px}
+.opt.rc{grid-template-columns:52px minmax(0,1fr) 26px}.rc small{display:block;font-size:14px;font-weight:500;color:var(--soft)}.rc .tile img{object-fit:cover;border-radius:8px}.rc+.rc{border-top:1px solid #f0e2bd}
+.emp{padding:26px 10px 34px;color:var(--soft);margin:0}
+@media(max-height:600px){.setH p:first-of-type{display:none}.setH{padding-top:6px}#set{max-height:94vh}}
 dialog{border:0;color:var(--ink);background:var(--solid);padding:16px;text-align:center;width:min(96vw,480px);max-width:none;border-radius:14px;border:2px solid var(--gold)}
 dialog::backdrop{background:#2a0208c9}
 dialog[open]{animation:pop .38s cubic-bezier(.2,1.25,.35,1)}@keyframes pop{from{transform:translateY(60px) scale(.96);opacity:.2}}
@@ -196,8 +188,25 @@ dialog[open]{animation:pop .38s cubic-bezier(.2,1.25,.35,1)}@keyframes pop{from{
 #edt{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-top:8px;min-height:21px}
 .sl{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;text-align:start;font-size:15px}input[type=range]{width:100%;height:40px;accent-color:var(--oc);margin:0}
 </style>
-<div class="bar" id="bar"><span id="st" role="status"></span><div class="dock"><button id="fresh" type="button">New</button><button id="pv" type="button">Preview</button><button id="save" type="button">Save</button></div></div>
+<div class="bar" id="bar"><span id="st" role="status"></span><div class="dock"><button id="fresh" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New</button><button id="rcB" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7.5V12l3 2"/></svg>Recent</button><button id="save" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11L12 15.5L16.5 11M5 20h14"/></svg></i>Save</button><button id="pv" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5S21.5 12 21.5 12S18 18.5 12 18.5S2.5 12 2.5 12M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6"/></svg>Preview</button><button id="shr" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button></div></div>
 <dialog id="pk" class="sheet" aria-labelledby="pkT"><div class="shH"><h2 id="pkT"></h2><button type="button" id="pkX" class="pill">Close</button></div><div id="pkL"></div></dialog>
+<dialog id="set" class="sheet" aria-labelledby="setT"><div class="setH"><div class="shH"><h2 id="setT">Settings</h2><button type="button" id="setX" class="pill hot">Done</button></div><p>એક વાર ભરો, દરેક પોસ્ટરમાં જાતે આવશે.</p><canvas id="sv" role="img" aria-label="પોસ્ટરનો આ ભાગ"></canvas><p class="note" id="setM" role="status"></p></div>
+<details class="card" id="grpD" open><summary><span>મુખ્ય ફોટો અને ગ્રુપ<small id="grpS"></small></span></summary>
+<label class="f"><input placeholder=" " id="group"><span>ગ્રુપ કે સંસ્થાનું નામ</span></label>
+<div class="row" style="margin-top:12px"><label class="file pill">Change Photo<input type="file" accept="image/*" id="fTemple"></label><button type="button" id="xTemple" class="pill">Reset Photo</button></div>
+<label class="f"><input placeholder=" " id="g1"><span>ઉપરનું લખાણ, ડાબે</span></label>
+<label class="f"><input placeholder=" " id="g2"><span>ઉપરનું લખાણ, વચ્ચે</span></label>
+<label class="f"><input placeholder=" " id="g3"><span>ઉપરનું લખાણ, જમણે</span></label></details>
+<details class="card" id="payD"><summary><span>Payment<small id="payS"></small></span></summary>
+<p class="note">UPI ID લખો એટલે QR જાતે બનશે.</p>
+<label class="f"><input placeholder=" " id="upi" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false"><span>UPI ID (name@okicici)</span></label>
+<label class="f"><input placeholder=" " id="payee"><span>ખાતાનું નામ (એપ પ્રમાણે)</span></label>
+<label class="f"><input placeholder=" " id="phone" inputmode="tel"><span>સંપર્ક નંબર (જરૂર હોય તો)</span></label>
+<label class="f"><input placeholder=" " id="dh"><span>મથાળું</span></label>
+<label class="f"><input placeholder=" " id="qt"><span>QR નીચેનું વાક્ય (ટૂંકું)</span></label>
+<p class="note" id="qrNote" role="status"></p>
+<div class="row" style="margin-top:12px"><label class="file pill">QR from Photo<input type="file" accept="image/*" id="fQr"></label><button type="button" id="xQr" class="pill">Remove QR</button></div></details>
+</dialog>
 <dialog id="first" aria-labelledby="fT"><h2 id="fT">તમારા ગ્રુપની વિગત</h2><p>એક વાર ભરો, પછી દરેક પોસ્ટરમાં જાતે આવશે. આ વિગત ફક્ત તમારા ફોનમાં રહે છે.</p>
 <label class="f"><input id="sG" placeholder=" "><span>ગ્રુપ કે સંસ્થાનું નામ</span></label>
 <label class="f"><input id="sU" placeholder=" " inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false"><span>UPI ID, QR માટે (જરૂર હોય તો)</span></label>
@@ -12687,11 +12696,13 @@ const DIYA='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMj
 function ornament(o,x,y,w,h){const cx=x+w/2,cy=y+h*.47;c.fillStyle=lg(y,y+h,o.r,o.b);c.fillRect(x,y,w,h);c.save();c.translate(cx,cy);c.scale(1.25,1.25);c.translate(-cx,-cy);mandala(cx,cy,'#ffe9b0');mandala(cx,cy,'#ffe9b0');c.restore();const g=c.createRadialGradient(cx,cy,30,cx,cy,330);g.addColorStop(0,'#ffdf8a66');g.addColorStop(1,'#ffdf8a00');c.fillStyle=g;c.fillRect(x,y,w,h);if(DI)c.drawImage(DI,cx-300,cy-300,600,600)}
 // live poster: the small one on top, and a strip with the part being changed once that is scrolled away
 const ZN={g1:'top',g2:'top',g3:'top',head:'rib',group:'bot',upi:'bot',payee:'bot',phone:'bot',dh:'bot',qt:'bot'};let zone='per',RG={},heroOn=true;
-function liveUi(){if(innerWidth>=820)return;const m=$('mn'),x=m.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,m.width,m.height);if(!heroOn)stripUi()}
-function stripUi(){const[a,b]=RG[zone]||RG.per,l=$('lv'),h=117,w=Math.min(innerWidth-16,h*1080/(b-a)),h2=w*(b-a)/1080,q=Math.min(3,devicePixelRatio||1);l.width=w*q;l.height=h2*q;l.style.width=w+'px';l.style.height=h2+'px';const x=l.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,a*SC,1080*SC,(b-a)*SC,0,0,l.width,l.height);
+function liveUi(){if($('set').open)stripUi($('sv'),84);if(innerWidth>=820)return;const m=$('mn'),x=m.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,m.width,m.height);if(!heroOn)stripUi()}
+function stripUi(l=$('lv'),h=117){const[a,b]=RG[zone]||RG.per,w=Math.min(innerWidth-16,h*1080/(b-a)),h2=w*(b-a)/1080,q=Math.min(3,devicePixelRatio||1);l.width=w*q;l.height=h2*q;l.style.width=w+'px';l.style.height=h2+'px';const x=l.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,a*SC,1080*SC,(b-a)*SC,0,0,l.width,l.height);
  if(zone=='bot'&&!S.group.trim()&&!S.qr){x.font=`600 ${17*q}px "Mukta Vaani",sans-serif`;x.textAlign='center';x.fillStyle='#f3d79acc';x.fillText('ગ્રુપનું નામ અહીં આવશે',l.width/2,l.height/2+6*q)}}
-const aim=e=>{const t=e.target,z=ZN[t.id]||(t.closest('#payD')?'bot':t.closest('#grpD')?(t.closest('.row')?'pic':'bot'):t.closest('.card')?'per':'');if(z&&z!=zone){zone=z;if(!heroOn)stripUi()}};
-for(const t of['focusin','click'])$('form').addEventListener(t,aim);
+const aim=e=>{const t=e.target,z=ZN[t.id]||(t.closest('#payD')?'bot':t.closest('#grpD')?(t.closest('.row')?'pic':'bot'):t.closest('.card')?'per':'');if(z&&z!=zone){zone=z;liveUi()}};
+for(const t of['focusin','click'])for(const f of['form','set'])$(f).addEventListener(t,aim);
+const setUp=()=>{if($('set').open)return;zone='bot';$('set').showModal();$('set').scrollTop=0;document.activeElement?.blur();liveUi()};
+$('gear').onclick=setUp;$('setX').onclick=()=>$('set').close();$('set').onclick=e=>{if(e.target==$('set'))$('set').close()};$('set').addEventListener('close',()=>{zone='per';$('setM').textContent='';if(!heroOn)stripUi()});
 new IntersectionObserver(([e])=>{heroOn=e.intersectionRatio>=.45||innerWidth>=820;if(!heroOn)stripUi();$('live').classList.toggle('on',!heroOn)},{threshold:[0,.45,1]}).observe($('mini'));
 $('mini').onclick=$('live').onclick=()=>{document.activeElement?.blur();$('pv').click()};
 $('live').onpointerdown=e=>e.preventDefault();
@@ -12700,7 +12711,7 @@ $('txtB').onclick=()=>{const on=$('txtD').hidden;txt(on);if(on){zone='per';$('tx
 $('lineB').onclick=()=>$('line').click();
 $('logo').src=window.ART?.word||'';$('heroM').src=window.ART?.mandala||'';
 // opens, shows and marks the field that is still empty
-function need(id,msg){const e=$(id),d=e.closest('details'),b=e.closest('label.f')||e;if(d)d.open=true;b.classList.add('need');const off=()=>b.classList.remove('need');e.addEventListener('input',off,{once:true});e.addEventListener('click',off,{once:true});setTimeout(off,6000);
+function need(id,msg){const e=$(id),d=e.closest('details'),b=e.closest('label.f')||e;if(e.closest('#set'))setUp();if(d)d.open=true;b.classList.add('need');const off=()=>b.classList.remove('need');e.addEventListener('input',off,{once:true});e.addEventListener('click',off,{once:true});setTimeout(off,6000);
  setTimeout(()=>{b.scrollIntoView({block:'center'});if(e.matches('input'))e.focus({preventScroll:true});$('st').textContent=msg},60)}
 let FM=507;
 // outer frame size: 'a' takes the photo's shape (within limits), 'f' is the full-height frame
@@ -12804,7 +12815,7 @@ function colUi(){const pick=S.col&&OCC[S.col]?S.col:'',s=$('cols');$('colT').tex
  if(!s.children.length)s.append(...['',...Object.keys(CN)].map(k=>{const b=mk('button',k?'':'au');b.type='button';b.dataset.c=k;b.append(mk('i','dot'));if(k)b.setAttribute('aria-label',CN[k]);else b.append('Auto');b.onclick=()=>{S.col=k||null;colUi();up()};return b}));
  for(const b of s.children){const o=OCC[b.dataset.c||S.occ];b.firstChild.style.background=`linear-gradient(135deg,${o.a} 50%,${o.r} 50%)`;b.setAttribute('aria-pressed',b.dataset.c==pick)}if(s.dataset.v!=pick){s.dataset.v=pick;into(s,s.querySelector('[aria-pressed=true]'))}}
 const amtUi=()=>{for(const b of $('quick').children)b.setAttribute('aria-pressed',b.dataset.v==String(S.amt).trim())};
-const grpUi=()=>{const g=S.group.trim();$('grpS').textContent=g||'ગ્રુપનું નામ બાકી છે';$('grpS').classList.toggle('bad',!g)};
+const grpUi=()=>{const g=S.group.trim();$('gear').classList.toggle('bad',!g);$('grpS').textContent=g||'ગ્રુપનું નામ બાકી છે';$('grpS').classList.toggle('bad',!g)};
 function ui(){
  colUi();
  occUi();lineUi();
@@ -12901,27 +12912,31 @@ $('xPerson').onclick=()=>{IMG.person=PV=null;put('kpm-person',null);put('kpm-old
 $('xTemple').onclick=()=>{IMG.temple=BASE;put('kpm-temple',null);ui();up()};
 $('xQr').onclick=()=>{S.qr=S.upi=S.payee='';ui();up()};
 let REC=[];try{REC=JSON.parse(get('kpm-rec')||'[]')}catch{}
-function recUi(){$('recS').hidden=!REC.length;$('rec').replaceChildren(...REC.map(r=>{const b=mk('button','pill'),i=mk('i');b.type='button';i.style.background=(OCC[r.col]||OCC[r.occ])?.r||'#888';b.append(i,(r.nameOn!==false&&r.name||OCC[r.occ]?.t||'')+(r.amt?', ₹'+r.amt:''));b.onclick=async()=>{remember();S.cur=r.id;for(const k of['occ','name','date','amt','photo','nameOn','z','px','py','fx','ff','col'])S[k]=r[k]??{nameOn:true,ff:'a',z:1,px:.5,py:.2}[k]??null;S.d[S.occ]={...D(),head:r.head,msg:r.msg};IMG.person=PV=null;put('kpm-person',null);put('kpm-old-person',null);if(r.img)try{IMG.person=await load(r.img);refP();put('kpm-person',r.img)}catch{}ui();up();scrollTo(0,0)};return b}))}
+async function recOpen(r){shut();remember();S.cur=r.id;for(const k of['occ','name','date','amt','photo','nameOn','z','px','py','fx','ff','col'])S[k]=r[k]??{nameOn:true,ff:'a',z:1,px:.5,py:.2}[k]??null;S.d[S.occ]={...D(),head:r.head,msg:r.msg};IMG.person=PV=null;put('kpm-person',null);put('kpm-old-person',null);if(r.img)try{IMG.person=await load(r.img);refP();put('kpm-person',r.img)}catch{}ui();up();scrollTo(0,0)}
+$('rcB').onclick=()=>sheet('છેલ્લાં પોસ્ટર',REC.length?REC.map(r=>{const b=mk('button','opt rc'),p=mk('span','tile'),t=mk('span'),s=mk('small'),m=new Image,o=OCC[r.occ]||OCC.other;b.type='button';m.alt='';m.src=r.photo!==false&&r.img||EMO[r.occ]||EMO.other;p.append(m);
+ t.textContent=r.nameOn!==false&&r.name||o.t;s.textContent=[o.t,r.amt&&'₹'+r.amt,new Date(r.id).toLocaleDateString('gu-IN',{day:'numeric',month:'long'})].filter(Boolean).join(', ');t.append(s);b.append(p,t,mk('i'));b.setAttribute('aria-pressed',r.id==S.cur);b.onclick=()=>recOpen(r);return b}):[Object.assign(mk('p','emp'),{textContent:'હજી કોઈ પોસ્ટર સેવ થયું નથી. સેવ કરેલાં છેલ્લાં 10 પોસ્ટર અહીં દેખાશે.'})]);
 function remember(){if(!(S.nameOn&&S.name.trim())&&!IMG.person)return;S.cur=S.cur||Date.now();let img='';if(IMG.person){const p=IMG.person,k=Math.min(1,700/Math.max(p.width,p.height)),n=document.createElement('canvas');n.width=p.width*k;n.height=p.height*k;n.getContext('2d').drawImage(p,0,0,n.width,n.height);img=n.toDataURL('image/jpeg',.85)}
  const r={id:S.cur,img,head:D().head,msg:D().msg};for(const k of['occ','name','date','amt','photo','nameOn','z','px','py','fx','ff','col'])r[k]=S[k];
- REC=[r,...REC.filter(q=>q.id!=r.id)].slice(0,10);while(REC.length>1&&!put('kpm-rec',JSON.stringify(REC)))REC.pop();put('kpm-rec',JSON.stringify(REC));keep();recUi()}
-$('fresh').onclick=()=>{const kept=S.nameOn&&S.name.trim()||IMG.person;$('askM').textContent='હમણાંનું નામ, ફોટો અને બદલેલું લખાણ નીકળી જશે.'+(kept?' આ પોસ્ટર "છેલ્લાં પોસ્ટર" માંથી પાછું ખોલી શકાશે.':'');$('ask').showModal();$('askN').focus()};
+ REC=[r,...REC.filter(q=>q.id!=r.id)].slice(0,10);while(REC.length>1&&!put('kpm-rec',JSON.stringify(REC)))REC.pop();put('kpm-rec',JSON.stringify(REC));keep()}
+$('fresh').onclick=()=>{const kept=S.nameOn&&S.name.trim()||IMG.person;$('askM').textContent='હમણાંનું નામ, ફોટો અને બદલેલું લખાણ નીકળી જશે.'+(kept?' આ પોસ્ટર Recent માંથી પાછું ખોલી શકાશે.':'');$('ask').showModal();$('askN').focus()};
 $('askN').onclick=()=>$('ask').close();
 $('askY').onclick=()=>{$('ask').close();scrollTo(0,0);remember();Object.assign(S,{cur:0,name:'',date:'',z:1,px:.5,py:.2,fx:null,ff:'a',photo:true});S.d[S.occ]={head:OCC[S.occ].head,msg:OCC[S.occ].m[0],mi:0};IMG.person=PV=null;put('kpm-person',null);put('kpm-old-person',null);ui();up();$('st').textContent='નવું પોસ્ટર શરૂ કરો.'};
 const own=window.top===window;let last=null;
 const canSh=()=>{try{return own&&last&&navigator.canShare?.({files:[last]})}catch{return false}};
 const big=(t,sv)=>{const sh=!sv&&canSh();$('ds').hidden=!sv;$('sh').hidden=!sh;$('cl').parentNode.style.gridTemplateColumns=sv||sh?'':'1fr';$('dt').textContent=t;$('out').src=cv.toDataURL('image/jpeg',.93);$('dlg').showModal()};
-cv.onclick=$('pv').onclick=()=>{draw();big('પોસ્ટર આવું દેખાશે',1)};recUi();
+cv.onclick=$('pv').onclick=()=>{draw();big('પોસ્ટર આવું દેખાશે',1)};
 let dl=null;window.claude?.use?.('downloads').then(x=>dl=x).catch(()=>{});
 $('sh').onclick=()=>navigator.share({files:[last]}).catch(()=>{});
 $('cl').onclick=()=>$('dlg').close();$('ds').onclick=()=>{$('dlg').close();$('save').click()};
-$('form').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT')e.target.blur()});
-const vv=window.visualViewport,seat=()=>{$('bar').style.transform=vv.scale>1.05?'':`translateY(${-Math.max(0,innerHeight-vv.height-vv.offsetTop)}px)`;$('live').style.setProperty('--v',(vv.scale>1.05?0:vv.offsetTop)+'px')};if(vv){vv.addEventListener('resize',seat);vv.addEventListener('scroll',seat)}
-let tt;const toast=new MutationObserver(()=>{clearTimeout(tt);if($('st').textContent)tt=setTimeout(()=>$('st').textContent='',6000)});toast.observe($('st'),{childList:true});
-$('save').onclick=async()=>{
- const miss=!S.group.trim()?['group','ગ્રુપનું નામ લખો.']:S.nameOn&&!S.name.trim()?['name','નામ લખો, અથવા નામ રાખો બંધ કરો.']:S.photo&&!IMG.person?['pl','વ્યક્તિનો ફોટો ઉમેરો, અથવા ફોટો રાખો બંધ કરો.']:0;if(miss)return need(...miss);
- draw();remember();const show=()=>big('ફોટા પર આંગળી દબાવી રાખો અને સેવ કરો');
- if(own&&!dl){const name='poster-'+S.occ+'-'+(S.cur||Date.now())+'.jpg',b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93)),a=mk('a');last=new File([b],name,{type:'image/jpeg'});a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return big('પોસ્ટર ડાઉનલોડ થયું. ન મળે તો ફોટા પર આંગળી દબાવી રાખો.')}
+for(const f of['form','set'])$(f).addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT')e.target.blur()});
+const vv=window.visualViewport,typing=()=>document.activeElement?.matches('textarea,input:not([type=checkbox],[type=file],[type=range])'),seat=()=>{$('bar').classList.toggle('kb',vv.height<600&&!!typing());$('bar').style.transform=vv.scale>1.05?'':`translateY(${-Math.max(0,innerHeight-vv.height-vv.offsetTop)}px)`;$('live').style.setProperty('--v',(vv.scale>1.05?0:vv.offsetTop)+'px')};if(vv){vv.addEventListener('resize',seat);vv.addEventListener('scroll',seat);addEventListener('focusin',seat);addEventListener('focusout',()=>setTimeout(seat,120))}
+let tt;const toast=new MutationObserver(()=>{clearTimeout(tt);$('setM').textContent=$('set').open?$('st').textContent:'';if($('st').textContent)tt=setTimeout(()=>$('st').textContent='',6000)});toast.observe($('st'),{childList:true});
+const ready=()=>{const miss=!S.group.trim()?['group','ગ્રુપનું નામ લખો.']:S.nameOn&&!S.name.trim()?['name','નામ લખો, અથવા નામ રાખો બંધ કરો.']:S.photo&&!IMG.person?['pl','વ્યક્તિનો ફોટો ઉમેરો, અથવા ફોટો રાખો બંધ કરો.']:0;if(miss){need(...miss);return false}draw();remember();return true};
+const file=async()=>last=new File([await new Promise(r=>cv.toBlob(r,'image/jpeg',.93))],'poster-'+S.occ+'-'+(S.cur||Date.now())+'.jpg',{type:'image/jpeg'});
+$('shr').onclick=async()=>{if(!ready())return;await file();if(!canSh())return $('save').click();try{await navigator.share({files:[last]})}catch(e){if(e.name!='AbortError')big('Share દબાવો',0)}};
+$('save').onclick=async()=>{if(!ready())return;
+ const show=()=>big('ફોટા પર આંગળી દબાવી રાખો અને સેવ કરો');
+ if(own&&!dl){const a=mk('a');await file();a.href=URL.createObjectURL(last);a.download=last.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return big('પોસ્ટર ડાઉનલોડ થયું. ન મળે તો ફોટા પર આંગળી દબાવી રાખો.')}
  if(!dl)return show();
  try{const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));await dl.save({filename:'poster-'+S.occ+'-'+S.cur+'.jpg',data:b});$('st').textContent='પોસ્ટર તૈયાર છે.'}catch{show()}};
 // the phone's back button closes the open window first
