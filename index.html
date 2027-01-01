@@ -45,7 +45,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 <b>દાન અને પ્રસંગના ગુજરાતી પોસ્ટર</b></div>
 <script>
 // SPL resolves when the splash has gone; the first-time window waits for it
-window.SPL=new Promise(done=>{const s=document.getElementById('spl'),q=s.querySelector('.c').src;let seen=false;window.ART={word:s.querySelector('.k').src,mandala:s.querySelector('.m').src};
+window.SPL=new Promise(done=>{const s=document.getElementById('spl'),q=s.querySelector('.c').src;let seen=false;window.ART={mandala:s.querySelector('.m').src};
  try{seen=sessionStorage.getItem('kpm-spl');sessionStorage.setItem('kpm-spl','1')}catch{}
  if(seen){s.remove();return done()}
  s.querySelectorAll('.c').forEach(i=>i.src=q);s.querySelector('.s').style.setProperty('--k',`url(${s.querySelector('.k').src})`);
@@ -80,7 +80,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 <main>
 <div class="stage"><canvas id="cv" width="1620" height="2460" role="img" aria-label="પોસ્ટરનો પ્રિવ્યુ"></canvas></div>
 <div class="r">
-<header class="top"><img id="logo" alt="KruPa Poster Maker" width="940" height="482"><button type="button" id="gear" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button></header>
+<header class="top"><span id="logo"></span><div class="tt"><b>KruPa Poster Maker</b><small id="topG"></small></div><button type="button" id="gear" aria-haspopup="dialog" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <section class="hero" id="hero"><img class="hm" id="heroM" alt="">
 <button type="button" id="mini" aria-label="પોસ્ટર મોટું જુઓ"><canvas id="mn" width="540" height="960"></canvas></button>
 <div class="hc">
@@ -128,9 +128,10 @@ summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-w
 summary small{display:block;font-weight:500;font-size:14px;color:var(--soft);overflow-wrap:anywhere;line-height:1.3}
 .note{color:var(--soft);font-size:15px;margin:8px 4px 0}
 html{scroll-padding:150px 0 110px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 14px 6px;background:linear-gradient(#5a0716,#6d0d1d);border-bottom:1.5px solid #dfa63c8c}
-#logo{display:block;width:118px;height:auto}
-#gear{position:relative;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:22px;border:1.5px solid var(--gold);background:#3f041066;color:#ffe9b8;font-size:15px;font-weight:700}#gear.bad::after{content:"";position:absolute;right:5px;top:-3px;width:13px;height:13px;border-radius:50%;background:#ff4b3e;border:2px solid #5a0716}
+.top{display:flex;align-items:center;gap:12px;padding:9px 8px 9px 14px;background:#5a0716;border-bottom:1.5px solid #dfa63c8c}
+#logo{flex:none;width:46px;height:46px;border-radius:12px;background:url(icon-mask-192.png) 50% 50%/122% #7a0f22;box-shadow:0 0 0 1.5px var(--gold)}
+.tt{flex:1;min-width:0;color:#ffe9b8}.tt b{display:block;font:700 19px/1.3 "Baloo Bhai 2","Noto Sans Gujarati",sans-serif}.tt small{display:block;font-size:14px;line-height:1.35;color:#e8c987;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gear{position:relative;flex:none;width:48px;height:48px;display:grid;place-items:center;color:#ffe9b8}#gear svg{width:28px;height:28px}#gear.bad::after{content:"";position:absolute;right:7px;top:6px;width:13px;height:13px;border-radius:50%;background:#ff4b3e;border:2px solid #5a0716}
 @media(min-width:620px){.top{padding-inline:max(14px,calc(50% - 263px))}}
 @media(min-width:820px){.top{padding-inline:max(14px,calc(50% - 210px))}}
 .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 22% 45%,#8f1229,#5a0716 85%);border-bottom:4px solid var(--gold);padding:14px;display:grid;grid-template-columns:minmax(0,144px) minmax(0,1fr);gap:16px;justify-content:center}
@@ -12713,7 +12714,7 @@ $('live').onpointerdown=e=>e.preventDefault();
 const txt=on=>{$('txtD').hidden=!on;$('txtB').setAttribute('aria-expanded',on)};
 $('txtB').onclick=()=>{const on=$('txtD').hidden;txt(on);if(on){zone='per';$('txtD').scrollIntoView({block:'nearest',behavior:'smooth'})}};$('txtX').onclick=()=>txt(false);
 $('lineB').onclick=()=>$('line').click();
-$('logo').src=window.ART?.word||'';$('heroM').src=window.ART?.mandala||'';
+$('heroM').src=window.ART?.mandala||'';
 // opens, shows and marks the field that is still empty
 function need(id,msg){const e=$(id),d=e.closest('details'),b=e.closest('label.f')||e;if(e.closest('#set'))setUp();if(d)d.open=true;b.classList.add('need');const off=()=>b.classList.remove('need');e.addEventListener('input',off,{once:true});e.addEventListener('click',off,{once:true});setTimeout(off,6000);
  setTimeout(()=>{b.scrollIntoView({block:'center'});if(e.matches('input'))e.focus({preventScroll:true});$('st').textContent=msg},60)}
@@ -12819,7 +12820,7 @@ function colUi(){const pick=S.col&&OCC[S.col]?S.col:'',s=$('cols');$('colT').tex
  if(!s.children.length)s.append(...['',...Object.keys(CN)].map(k=>{const b=mk('button',k?'':'au');b.type='button';b.dataset.c=k;b.append(mk('i','dot'));if(k)b.setAttribute('aria-label',CN[k]);else b.append('Auto');b.onclick=()=>{S.col=k||null;colUi();up()};return b}));
  for(const b of s.children){const o=OCC[b.dataset.c||S.occ];b.firstChild.style.background=`linear-gradient(135deg,${o.a} 50%,${o.r} 50%)`;b.setAttribute('aria-pressed',b.dataset.c==pick)}if(s.dataset.v!=pick){s.dataset.v=pick;into(s,s.querySelector('[aria-pressed=true]'))}}
 const amtUi=()=>{for(const b of $('quick').children)b.setAttribute('aria-pressed',b.dataset.v==String(S.amt).trim())};
-const grpUi=()=>{const g=S.group.trim();$('gear').classList.toggle('bad',!g);$('grpS').textContent=g||'ગ્રુપનું નામ બાકી છે';$('grpS').classList.toggle('bad',!g)};
+const grpUi=()=>{const g=S.group.trim();$('gear').classList.toggle('bad',!g);$('grpS').textContent=g||'ગ્રુપનું નામ બાકી છે';$('topG').textContent=g||'Settings માં ગ્રુપનું નામ લખો';$('grpS').classList.toggle('bad',!g)};
 function ui(){
  colUi();
  occUi();lineUi();
