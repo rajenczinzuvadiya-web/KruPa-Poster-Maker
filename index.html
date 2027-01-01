@@ -80,10 +80,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 <main>
 <div class="stage"><canvas id="cv" width="1620" height="2460" role="img" aria-label="પોસ્ટરનો પ્રિવ્યુ"></canvas></div>
 <div class="r">
+<header class="top"><img id="logo" alt="KruPa Poster Maker" width="940" height="482"><button type="button" id="gear" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button></header>
 <section class="hero" id="hero"><img class="hm" id="heroM" alt="">
 <button type="button" id="mini" aria-label="પોસ્ટર મોટું જુઓ"><canvas id="mn" width="540" height="960"></canvas></button>
-<div class="hc"><div class="hl"><img id="logo" alt="KruPa Poster Maker" width="940" height="482"><button type="button" id="gear" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button></div>
-<button type="button" id="line" aria-haspopup="dialog" aria-label="લાઇન બદલો"><span id="lineT"></span></button>
+<div class="hc">
+<button type="button" id="line" aria-haspopup="dialog" aria-label="લાઇન બદલો"><b id="headT"></b><span id="lineT"></span></button>
 <div class="hb"><button type="button" id="lineB">Change Line</button><button type="button" id="txtB" aria-expanded="false" aria-controls="txtD"><i data-ic="pencil-simple"></i>Edit Text</button></div></div></section>
 <button type="button" id="live" aria-label="પોસ્ટર મોટું જુઓ" tabindex="-1"><canvas id="lv"></canvas></button>
 <div class="panel" id="form">
@@ -127,13 +128,18 @@ summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-w
 summary small{display:block;font-weight:500;font-size:14px;color:var(--soft);overflow-wrap:anywhere;line-height:1.3}
 .note{color:var(--soft);font-size:15px;margin:8px 4px 0}
 html{scroll-padding:150px 0 110px}
-.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 22% 45%,#8f1229,#5a0716 85%);border-bottom:4px solid var(--gold);padding:14px;display:grid;grid-template-columns:minmax(0,152px) minmax(0,1fr);gap:16px;justify-content:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 14px 6px;background:linear-gradient(#5a0716,#6d0d1d);border-bottom:1.5px solid #dfa63c8c}
+#logo{display:block;width:118px;height:auto}
+#gear{position:relative;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:22px;border:1.5px solid var(--gold);background:#3f041066;color:#ffe9b8;font-size:15px;font-weight:700}#gear.bad::after{content:"";position:absolute;right:5px;top:-3px;width:13px;height:13px;border-radius:50%;background:#ff4b3e;border:2px solid #5a0716}
+@media(min-width:620px){.top{padding-inline:max(14px,calc(50% - 263px))}}
+@media(min-width:820px){.top{padding-inline:max(14px,calc(50% - 210px))}}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 22% 45%,#8f1229,#5a0716 85%);border-bottom:4px solid var(--gold);padding:14px;display:grid;grid-template-columns:minmax(0,144px) minmax(0,1fr);gap:16px;justify-content:center}
 .hm{position:absolute;width:340px;right:-120px;top:-70px;opacity:.2;pointer-events:none}
 #mini{position:relative;padding:0;border-radius:8px;box-shadow:0 0 0 2px var(--gold),0 10px 26px #0008;aspect-ratio:9/16;align-self:center}#mini canvas{display:block;width:100%;height:100%;border-radius:8px}
-.hc{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;justify-items:stretch}
-#logo{width:min(calc(100% - 54px),140px);height:auto}
-#line{background:var(--card);border:1.5px solid var(--gold);border-radius:10px;padding:8px 10px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.45}
-#lineT{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;text-wrap:balance;max-width:100%}
+.hc{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;justify-items:stretch}
+#line{background:var(--card);border:1.5px solid var(--gold);border-radius:10px;padding:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);place-items:center;text-align:center;font-weight:700;font-size:16px;line-height:1.5}
+#headT{justify-self:stretch;padding:7px 8px;background:linear-gradient(#ffeeb5,#e6b04e);color:#4c0512;font-size:15px;line-height:1.35}
+#lineT{margin:8px 9px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;text-wrap:balance;max-width:100%}
 .hb{display:grid;gap:8px}.hb button{min-height:42px;border-radius:10px;border:1.5px solid var(--gold);color:#ffe9b8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}.hb button svg{width:18px;height:18px}.hb button[aria-expanded=true]{background:#ffe9a8;color:#4c0512}
 #live{position:fixed;left:0;right:0;top:0;z-index:2;height:132px;padding:6px 0;background:#5a0716;border-bottom:3px solid var(--gold);box-shadow:0 6px 18px #0005;display:grid;place-items:center;transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s;--v:0px}
 #live.on{transform:translateY(var(--v));visibility:visible}#live canvas{display:block;max-width:100%;border-radius:6px}#live:active{transform:translateY(var(--v))}
@@ -150,7 +156,7 @@ html{scroll-padding:150px 0 110px}
 summary small.bad{color:#b3141f;font-weight:700}
 .need input,.need.file,.need textarea{border-color:#c3121f!important;outline:3px solid #c3121f!important;outline-offset:1px;animation:need .4s 2}@keyframes need{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(min-width:620px){.hero{grid-template-columns:170px minmax(0,340px)}}
-@media(min-width:820px){main>.r{min-width:0}.hero{grid-template-columns:minmax(0,420px)}#mini,#live{display:none}html{scroll-padding:20px 0 110px}#logo{width:190px}.stage{height:calc(100vh - 80px)}.stage canvas{max-height:calc(100vh - 108px)}}
+@media(min-width:820px){main>.r{min-width:0}.hero{grid-template-columns:minmax(0,420px)}#mini,#live{display:none}html{scroll-padding:20px 0 110px}.stage{height:calc(100vh - 80px)}.stage canvas{max-height:calc(100vh - 108px)}}
 </style>
 </div></div>
 </main>
@@ -161,8 +167,6 @@ summary small.bad{color:#b3141f;font-weight:700}
 .dock button{display:grid;justify-items:center;align-content:end;gap:3px;min-height:60px;font-weight:700;font-size:14px;line-height:1.3;color:#f3d79a}.dock svg,#gear svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .dock #save{position:relative;color:#ffe9a8;font-size:15px}.dock #save i{position:absolute;left:50%;bottom:24px;translate:-50% 0;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#4c0512;background:linear-gradient(#ffeeb5,#dd9d36);border:4px solid #5a0716;box-shadow:0 0 0 2.5px var(--gold),0 8px 18px #0007}.dock #save svg{width:34px;height:34px}
 .kb .dock{display:none}#st{margin-bottom:20px}.kb #st{margin-bottom:8px}
-.hl{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#gear{position:relative;flex:none;display:grid;justify-items:center;gap:1px;min-width:54px;min-height:52px;align-content:center;margin:-4px -6px 0 0;color:#ffe9b8;font-size:12.5px;line-height:1.3;font-weight:700}#gear.bad::after{content:"";position:absolute;right:10px;top:3px;width:11px;height:11px;border-radius:50%;background:#ff4b3e;border:2px solid #5a0716}
 #set{text-align:start;padding-top:0}#set::before{display:none}.setH{position:sticky;top:0;z-index:2;background:var(--solid);margin:0 -14px 10px;padding:10px 14px;border-bottom:1px solid #ecd9ab}.setH .shH{position:static;padding:0 0 4px}.setH h2{margin-bottom:0}.setH p{margin:0 6px 8px;font-size:14px;line-height:1.35;color:var(--soft)}
 #sv{display:block;margin:auto;border-radius:6px}#setM{margin:8px 0 0;text-align:center;color:#b3141f;font-weight:700}#setM:empty{display:none}#set .card+.card{margin-top:12px}#set input,#set summary{scroll-margin:190px 0 20px}
 .opt.rc{grid-template-columns:52px minmax(0,1fr) 26px}.rc small{display:block;font-size:14px;font-weight:500;color:var(--soft)}.rc .tile img{object-fit:cover;border-radius:8px}.rc+.rc{border-top:1px solid #f0e2bd}
@@ -12808,7 +12812,7 @@ $('line').onclick=()=>{const m=OCC[S.occ].m,n=m.indexOf(D().msg);sheet('લા�
 $('pkX').onclick=shut;
 $('pk').onclick=e=>{if(e.target==$('pk'))shut()};
 // keeps the typed line breaks when they fit, otherwise lets the text flow
-function lineUi(){const e=$('lineT'),t=D().msg.trim()||'લાઇન લખો',w=$('line').clientWidth-20;e.textContent=t;e.style.fontSize='';if(!w)return;let z=15;const m=document.createElement('canvas').getContext('2d'),fits=()=>{m.font=`700 ${z}px "Mukta Vaani",sans-serif`;return t.split('\n').every(l=>m.measureText(l).width<=w)};
+function lineUi(){const e=$('lineT'),t=D().msg.trim()||'લાઇન લખો',w=$('line').clientWidth-18;$('headT').textContent=D().head.trim()||'રિબનનું લખાણ';e.textContent=t;e.style.fontSize='';if(!w)return;let z=16;const m=document.createElement('canvas').getContext('2d'),fits=()=>{m.font=`700 ${z}px "Mukta Vaani",sans-serif`;return t.split('\n').every(l=>m.measureText(l).width<=w)};
  while(!fits()&&z>13)z-=.5;if(fits())e.style.fontSize=z+'px';else e.textContent=t.replace(/\s+/g,' ')}
 $('quick').replaceChildren(...['101','251','501','1100','2100','5100'].map(v=>{const b=mk('button','pill');b.type='button';b.dataset.v=v;b.textContent='₹'+v;b.onclick=()=>{S.amt=v;$('amt').value=v;up()};return b}));
 function colUi(){const pick=S.col&&OCC[S.col]?S.col:'',s=$('cols');$('colT').textContent=pick?CN[pick]:'પ્રસંગ પ્રમાણે';
